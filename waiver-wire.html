@@ -73,6 +73,20 @@ const firebaseConfig = {
 const app = initializeApp(firebaseConfig);
 const db = getFirestore(app);
 
+document.getElementById('login-form').addEventListener('submit', async event => {
+event.preventDefault();
+
+const email = document.getElementById('login-email').value;
+const password = document.getElementById('login-password').value;
+
+  try {
+    await signInWithEmailAndPassword(auth, email, password);
+    status.textContent = 'Signed in. You can now add or remove acquisitions.';
+  } catch (error) {
+    status.textContent = `Sign-in failed: ${error.message}`;
+    console.error(error);
+  }
+});
 (() => {
   'use strict';
   const managers = ['Brett', 'Jeff', 'Darin', 'Bruce', 'Leo', 'Steve', 'John', 'Willie'];
