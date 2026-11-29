@@ -33,7 +33,7 @@
       </form>
       <div class="rules" aria-label="Acquisition cost rules"><span class="pill">Acquisitions 1–5: $20 each</span><span class="pill">Acquisitions 6–10: $10 each</span><span class="pill">Acquisition 11 onward: $5 each</span></div>
       <p class="hint">The pricing tiers apply separately to each manager and count all acquisitions across the 15-week season.</p>
-      <p class="storage-note">Acquisitions are loaded from the shared league database. Use the × beside an acquisition to remove it.</p>
+      <p class="storage-note">Acquisitions are loaded from the shared league database. Sign in to add or remove acquisitions.</p>
     </section>
     <section class="panel table-panel" aria-labelledby="table-heading"><div class="table-heading"><h2 id="table-heading">Weekly acquisition ledger</h2></div><div class="scroll" tabindex="0" aria-label="Scrollable weekly acquisitions table"><table class="table" id="ledger"></table></div></section>
     <p id="status" class="sr-only" role="status" aria-live="polite"></p>
@@ -62,7 +62,6 @@ const auth = getAuth(app);
   const summary = document.getElementById('summary');
   const status = document.getElementById('status');
   let acquisitions = [];
-  let unsubscribeAcquisitions = null;
 
   function escapeHtml(value) { return String(value).replace(/[&<>"']/g,char=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[char])); }
   function dollars(value) { return `$${value.toLocaleString('en-US')}`; }
@@ -81,30 +80,9 @@ const auth = getAuth(app);
     html+='</tbody><tfoot><tr><th scope="row">All weeks</th>';managers.forEach(name=>{html+=`<td class="week-total">${dollars(totals[name])}</td>`;});html+=`<td class="week-total">${dollars(seasonTotal)}</td></tr></tfoot>`;ledger.innerHTML=html;
   }
 
-  function stopAcquisitionsListener() {
-    if (unsubscribeAcquisitions) {
-      unsubscribeAcquisitions();
-      unsubscribeAcquisitions = null;
-    }
-  }
-
-  function startAcquisitionsListener() {
-    stopAcquisitionsListener();
-    unsubscribeAcquisitions = onSnapshot(collection(db,'waiver_acquisitions'),snapshot=>{
-      acquisitions=snapshot.docs.map(documentSnapshot=>{
-        const data=documentSnapshot.data();
-        return {id:documentSnapshot.id,manager:data.manager,week:Number(data.week),player:data.player,created:Number(data.created)||0};
-      });
-      render();
-    },error=>{
-      console.error('Could not load Firestore acquisitions:',error);
-      status.textContent=`Could not load acquisitions: ${error.message}`;
-    });
-  }
-
   managerSelect.innerHTML=managers.map(name=>`<option value="${name}">${name}</option>`).join('');weekSelect.innerHTML=weeks.map(week=>`<option value="${week}">Week ${week}</option>`).join('');
 
-  loginForm.addEventListener('submit',async event=>{event.preventElement();const email=document.getElementById('login-email').value.trim();const password=document.getElementById('login-password').value;try{await signInWithEmailAndPassword(auth,email,password);status.textContent='Signed in successfully.';}catch(error){console.error(error);status.textContent=`Sign-in failed: ${error.message}`;}});
+  loginForm.addEventListener('submit',async event=>{event.preventDefault();const email=document.getElementById('login-email').value.trim();const password=document.getElementById('login-password').value;try{await signInWithEmailAndPassword(auth,email,password);status.textContent='Signed in successfully.';}catch(error){console.error(error);status.textContent=`Sign-in failed: ${error.message}`;}});
 
   onAuthStateChanged(auth,user=>{
     if(user){
@@ -112,12 +90,9 @@ const auth = getAuth(app);
       authStatus.hidden=false;
       authStatus.innerHTML=`<div class="auth-row"><span class="auth-user">Signed in as ${escapeHtml(user.email||'authenticated user')}</span><button id="logout-button" type="button">Sign out</button></div>`;
       form.hidden=false;
-      startAcquisitionsListener();
       document.getElementById('logout-button').addEventListener('click',async()=>{try{await signOut(auth);}catch(error){status.textContent=`Sign-out failed: ${error.message}`;}});
       status.textContent='Signed in. You can now add or remove acquisitions.';
     }else{
-      stopAcquisitionsListener();
-      acquisitions=[];
       loginForm.hidden=false;
       loginForm.reset();
       authStatus.hidden=true;
@@ -126,6 +101,18 @@ const auth = getAuth(app);
       status.textContent='Sign in to add or remove acquisitions.';
     }
     render();
+  });
+
+  // Public read listener: Firestore rules must allow read access without authentication.
+  onSnapshot(collection(db,'waiver_acquisitions'),snapshot=>{
+    acquisitions=snapshot.docs.map(documentSnapshot=>{
+      const data=documentSnapshot.data();
+      return {id:documentSnapshot.id,manager:data.manager,week:Number(data.week),player:data.player,created:Number(data.created)||0};
+    });
+    render();
+  },error=>{
+    console.error('Could not load Firestore acquisitions:',error);
+    status.textContent=`Could not load acquisitions: ${error.message}`;
   });
 
   form.addEventListener('submit',async event=>{event.preventDefault();if(!auth.currentUser){status.textContent='Please sign in first.';return;}const player=playerInput.value.trim();if(!player)return;try{await addDoc(collection(db,'waiver_acquisitions'),{manager:managerSelect.value,week:Number(weekSelect.value),player,created:Date.now()});playerInput.value='';playerInput.focus();status.textContent=`${player} added for ${managerSelect.value}, week ${weekSelect.value}.`;}catch(error){console.error(error);status.textContent=`Could not add acquisition: ${error.message}`;}});
