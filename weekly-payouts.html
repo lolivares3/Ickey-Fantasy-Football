@@ -34,7 +34,46 @@
       <p class="status" id="status" role="status" aria-live="polite"></p>
     </section>
   </main>
-  <script>
+  <script type="module">
+    import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.5/firebase-app.js";
+    import {
+      getFirestore, collection, onSnapshot
+    } from "https://www.gstatic.com/firebasejs/10.12.5/firebase-firestore.js";
+
+    const firebaseConfig = {
+      apiKey: "AIzaSyBipjwKlYDXFj42SRC9cZhJMoUpoXGIZhg",
+      authDomain: "ickey-9a34f.firebaseapp.com",
+      projectId: "ickey-9a34f",
+      appId: "1:942563946429:web:6f23a3a3f5023fff8f6cd4"
+    };
+
+    const app = initializeApp(firebaseConfig);
+    const db = getFirestore(app);
+
+// Start with empty results; the listener fills them from Firestore.
+    let results = {};
+
+    onSnapshot(collection(db, "weekly_payouts"), snapshot => {
+      results = {};
+    snapshot.forEach(documentSnapshot => {
+      const item = documentSnapshot.data();
+      const week = Number(item.week);
+      const team = Number(item.team);
+      const score = Number(item.score);
+
+      if (
+        Number.isInteger(week) && week >= 1 && week <= 15 &&
+        Number.isInteger(team) && team >= 0 && team < teams.length &&
+        Number.isFinite(score) && score >= 0
+      ) {
+        results[week] = { team, score };
+      }
+    });
+
+    render(); // Reuses the page's existing table rendering and payout totals.
+  }, error => {
+    status.textContent = `Could not load payouts: ${error.message}`;
+  });
     (() => {
       'use strict';
       const teams = ['Bitchslap','Draconian Devils','Blitz','WuSHOCK','Allornuthin','Flabbergasted','Flock of Cocks','FYYFFs'];
@@ -42,23 +81,6 @@
       const storageKey = 'ickey-fantasy-weekly-payouts-v1';
       const table = document.getElementById('payout-table');
       const status = document.getElementById('status');
-      let results = loadResults();
-
-      function loadResults() {
-        try {
-          const parsed = JSON.parse(localStorage.getItem(storageKey) || '{}');
-          const clean = {};
-          weeks.forEach(week => {
-            const item = parsed[week];
-            if (item && Number.isInteger(item.team) && item.team >= 0 && item.team < teams.length && Number.isFinite(Number(item.score))) {
-              clean[week] = {team:item.team,score:Number(item.score)};
-            }
-          });
-          return clean;
-        } catch (error) {
-          return {};
-        }
-      }
 
       function render() {
         const totals = teams.map((_,teamIndex) => weeks.reduce((sum,week) => sum + (results[week]?.team === teamIndex ? 10 : 0),0));
@@ -86,14 +108,6 @@
       }
 
       function formatDollars(value) { return `$${value}`; }
-      function persist() {
-        try {
-          localStorage.setItem(storageKey,JSON.stringify(results));
-          status.textContent = 'Payouts and score highlights updated. Changes are saved in this browser.';
-        } catch (error) {
-          status.textContent = 'Scores updated for this visit, but could not be saved in this browser.';
-        }
-      }
 
       table.addEventListener('input',event => {
         const input = event.target.closest('.score-input');
@@ -111,11 +125,8 @@
             if (other !== input) other.value = '';
           });
         }
-        persist();
         render();
       });
-
-      render();
     })();
   </script>
 </body>
