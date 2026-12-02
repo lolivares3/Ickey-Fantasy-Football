@@ -27,9 +27,9 @@
 <body>
   <main class="wrap">
     <nav class="topbar" aria-label="Main navigation"><a class="brand" href="index.html">🏈 Ickey Fantasy Football</a><a href="index.html">← League home</a></nav>
-    <header class="hero"><p class="eyebrow">2026 League Tracker</p><h1>Weekly Payouts</h1><p class="subtitle">Enter each week's high score in the winning team's column. The winner earns $10, and season-long score leaders are highlighted automatically.</p></header>
+    <header class="hero"><p class="eyebrow">2026 League Tracker</p><h1>Weekly Payouts</h1><p class="subtitle">Enter each week's high score in the winning team's column. The winner earns $10, with season-high bonuses of $50 for first place and $20 for second place.</p></header>
     <section class="panel" aria-labelledby="payout-heading">
-      <div class="panel-heading"><div><h2 id="payout-heading">Weekly high scores</h2><p class="hint">One score per week. Payouts are loaded from the shared league database.</p></div><div class="legend" aria-label="Score highlight legend"><span class="pill"><span class="swatch green" aria-hidden="true"></span>Highest score</span><span class="pill"><span class="swatch yellow" aria-hidden="true"></span>Second highest</span></div></div>
+      <div class="panel-heading"><div><h2 id="payout-heading">Weekly high scores</h2><p class="hint">One score per week. Payouts are loaded from the shared league database.</p></div><div class="legend" aria-label="Score highlight legend"><span class="pill"><span class="swatch green" aria-hidden="true"></span>Highest score · $50 bonus</span><span class="pill"><span class="swatch yellow" aria-hidden="true"></span>Second highest · $20 bonus</span></div></div>
       <div class="scroll" tabindex="0" aria-label="Scrollable weekly payouts table"><table id="payout-table"></table></div>
       <p class="status" id="status" role="status" aria-live="polite"></p>
     </section>
@@ -57,11 +57,21 @@
       let results = {};
 
       function render() {
-        const totals = teams.map((_,teamIndex) => weeks.reduce((sum,week) => sum + (results[week]?.team === teamIndex ? 10 : 0),0));
         const scores = weeks.map(week => results[week]?.score).filter(score => Number.isFinite(score));
         const uniqueScores = [...new Set(scores)].sort((a,b) => b-a);
         const highest = uniqueScores[0];
         const secondHighest = uniqueScores[1];
+
+        const highestTeam = scores.length ? weeks.find(week => results[week]?.score === highest) : null;
+        const secondHighestTeam = scores.length > 1 ? weeks.find(week => results[week]?.score === secondHighest) : null;
+
+        const totals = teams.map((_,teamIndex) => {
+          const weeklyTotal = weeks.reduce((sum,week) => sum + (results[week]?.team === teamIndex ? 10 : 0),0);
+          const firstBonus = highestTeam && results[highestTeam]?.team === teamIndex ? 50 : 0;
+          const secondBonus = secondHighestTeam && results[secondHighestTeam]?.team === teamIndex ? 20 : 0;
+          return weeklyTotal + firstBonus + secondBonus;
+        });
+
         let html = '<thead><tr><th class="week-head" scope="col">Week</th>';
         teams.forEach((name,index) => { html += `<th class="team-head" scope="col"><span class="team-name">${name}</span><span class="team-total">${formatDollars(totals[index])} earned</span></th>`; });
         html += '</tr></thead><tbody>';
