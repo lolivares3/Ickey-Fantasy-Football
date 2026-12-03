@@ -14,18 +14,18 @@
     .hero{margin-bottom:26px}.eyebrow{color:var(--accent);font-size:.76rem;font-weight:800;letter-spacing:.16em;text-transform:uppercase;margin:0 0 7px}h1{font-size:clamp(2rem,5vw,3.2rem);line-height:1.1;letter-spacing:-.04em;margin:0}.subtitle{color:var(--muted);max-width:780px;margin:12px 0 0}
     .panel{background:rgba(21,29,48,.94);border:1px solid var(--line);border-radius:16px;padding:20px;box-shadow:0 16px 40px rgba(0,0,0,.18)}.panel-heading{display:flex;justify-content:space-between;align-items:flex-start;gap:16px;margin-bottom:14px}.panel-heading h2{font-size:1.15rem;margin:0}.hint{color:var(--muted);font-size:.88rem;margin:5px 0 0}
     .notice{border:1px solid #66551b;background:rgba(250,204,21,.08);color:#fef3c7;border-radius:10px;padding:11px 14px;margin:0 0 16px;font-size:.9rem}
-    .scroll{overflow:auto;border:1px solid var(--line);border-radius:11px;max-height:calc(100vh - 310px)}table{width:100%;min-width:1080px;border-collapse:separate;border-spacing:0;text-align:center;font-variant-numeric:tabular-nums}th,td{padding:11px 10px;border-bottom:1px solid var(--line)}thead th{position:sticky;top:0;z-index:3;background:#202d47;color:#fff;font-size:.92rem}thead th:first-child{left:0;z-index:5;text-align:left;min-width:230px}tbody th{position:sticky;left:0;z-index:2;background:#172238;text-align:left;font-weight:650;min-width:230px}tbody td{background:rgba(15,23,42,.35);min-width:100px}tbody tr:nth-child(even) td{background:rgba(27,39,64,.55)}tbody tr:last-child th,tbody tr:last-child td{border-bottom:0}.member-name{display:block;font-size:.98rem;font-weight:850}.member-team{display:block;color:var(--muted);font-size:.72rem;font-weight:500;margin-top:2px}.section-row th{background:#263654;color:var(--accent);font-size:.72rem;letter-spacing:.1em;text-transform:uppercase;padding:7px 10px}.section-row td{background:#263654;padding:7px;border-bottom-color:#40516f}.currency{font-weight:700}.score{color:#dbeafe}.derived th,.derived td{font-weight:800;background:#202d47!important}.highlight th,.highlight td{color:var(--accent);font-weight:850;background:#292d35!important}.cell-empty{color:#8090aa;font-weight:400}.footnote{color:var(--muted);font-size:.82rem;margin:13px 2px 0}
+    .scroll{overflow:auto;border:1px solid var(--line);border-radius:11px;max-height:calc(100vh - 310px)}table{width:100%;min-width:1080px;border-collapse:separate;border-spacing:0;text-align:center;font-variant-numeric:tabular-nums}th,td{padding:11px 10px;border-bottom:1px solid var(--line)}thead th{position:sticky;top:0;z-index:3;background:#202d47;color:#fff;font-size:.92rem}thead th:first-child{left:0;z-index:5;text-align:left;min-width:230px}tbody th{position:sticky;left:0;z-index:2;background:#172238;text-align:left;font-weight:650;min-width:230px}tbody td{background:rgba(15,23,42,.35);min-width:100px}tbody tr:nth-child(even) td{background:rgba(27,39,64,.55)}tbody tr:last-child th,tbody tr:last-child td{border-bottom:0}.member-name{display:block;font-size:.98rem;font-weight:850}.member-team{display:block;color:var(--muted);font-size:.72rem;font-weight:500;margin-top:2px}.section-row th{background:#263654;color:var(--accent);font-size:.72rem;letter-spacing:.1em;text-transform:uppercase;padding:7px 10px}.section-row td{background:#263654;padding:7px;border-bottom-color:#40516f}.currency{font-weight:700}.score{color:#dbeafe}.derived th,.derived td{font-weight:800;background:#202d47!important}.highlight th,.highlight td{color:var(--accent);font-weight:850;background:#292d35!important}.cell-empty{color:#8090aa;font-weight:400}
+    .footnote{color:var(--muted);font-size:.82rem;margin:13px 2px 0}
     @media(max-width:700px){.wrap{width:calc(100% - 20px);padding-top:18px}.topbar{margin-bottom:30px}.panel{padding:13px}.panel-heading{display:block}.scroll{max-height:calc(100vh - 280px)}thead th:first-child,tbody th{min-width:175px}th,td{padding:9px 7px}}
-    @media(prefers-reduced-motion:reduce){*{scroll-behavior:auto!important}}
   </style>
 </head>
 <body>
   <main class="wrap">
     <nav class="topbar" aria-label="Main navigation"><a class="brand" href="index.html">🏈 Ickey Fantasy Football</a><a href="index.html">← League home</a></nav>
-    <header class="hero"><p class="eyebrow" id="season-label">Season Standings</p><h1>This Year's Standings</h1><p class="subtitle">A season-at-a-glance ledger for league fees, prize-fund contributions, weekly results, placements, and each member’s net winnings.</p></header>
+    <header class="hero"><p class="eyebrow" id="season-label">2026 Season Standings</p><h1>This Year's Standings</h1><p class="subtitle">A season-at-a-glance ledger for league fees, prize-fund contributions, weekly results, placements, and each member’s net winnings.</p></header>
     <section class="panel" aria-labelledby="standings-heading">
       <div class="panel-heading"><div><h2 id="standings-heading">League member ledger</h2><p class="hint">Scroll horizontally on smaller screens to compare every member.</p></div></div>
-      <p class="notice" id="data-notice">Standings values are awaiting season data. Values not entered in the page data are shown as —.</p>
+      <p class="notice" id="data-notice" hidden>Season values are loading or awaiting entry.</p>
       <div class="scroll" tabindex="0" role="region" aria-label="Scrollable season standings table">
         <table id="standings-table"><caption class="sr-only">League fees, prizes, scores, standings, and net winnings by member</caption></table>
       </div>
@@ -34,7 +34,6 @@
   </main>
   <script>
     'use strict';
-    // The existing league member list identifies John as the eighth member.
     const members = ['Brett','Jeff','Darin','Bruce','Leo','Steve','John','Willie'];
     const sections = [
       {label:'League finances', rows:[
@@ -61,10 +60,8 @@
       ]}
     ];
 
-    // Replace null entries with each member's season value. Use numbers, not formatted strings.
-    // Example: Brett: {leagueFees: 100, weeklyWins: 2, seasonHighestWeeklyScore: 154.25}
     const standingsData = Object.fromEntries(members.map(name => [name, {
-      leagueFees:null, franchise1:null, franchise2:null, totalFranchise:null,
+      leagueFees:100, franchise1:null, franchise2:null, totalFranchise:null,
       waivers:null, totalPrizeFund:null, weeklyWins:null,
       seasonHighestWeeklyScore:null, seasonSecondHighestWeeklyScore:null,
       fflChamp:null, secondPlace:null, thirdPlace:null, toiletBowl:null,
@@ -98,8 +95,6 @@
       });
       html += '</tbody>';
       table.innerHTML = html;
-      const hasValues = members.some(name => Object.values(standingsData[name] || {}).some(value => value !== null && value !== undefined && value !== ''));
-      document.getElementById('data-notice').hidden = hasValues;
     }
     render();
   </script>
