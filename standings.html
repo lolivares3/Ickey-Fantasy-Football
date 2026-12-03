@@ -1,1 +1,107 @@
-<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="description" content="Fantasy football league standings, scores, teams and news"><link rel="stylesheet" href="style.css"><title>Fantasy Football Central</title></head><body data-page="standings"><header id="header" class="site-header"></header><main id="content" class="wrap"></main><footer id="footer" class="footer"></footer><script src="data.js"></script><script src="app.js"></script></body></html>
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Current season standings, league finances, scores, and payouts for the Ickey Fantasy Football League.">
+  <title>This Year's Standings | Ickey Fantasy Football</title>
+  <style>
+    :root{color-scheme:dark;--bg:#0b1020;--surface:#151d30;--surface2:#1b2740;--line:#2d3a55;--text:#eef3ff;--muted:#a2afc7;--accent:#facc15;--green:#14532d;--green-line:#4ade80}
+    *{box-sizing:border-box}
+    body{margin:0;min-height:100vh;background:radial-gradient(ellipse at top,#172443 0,#0b1020 52%);color:var(--text);font:16px/1.5 system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}
+    .wrap{width:min(1440px,calc(100% - 36px));margin:0 auto;padding:28px 0 56px}
+    .topbar{display:flex;justify-content:space-between;align-items:center;gap:16px;margin-bottom:42px}.topbar a{color:var(--muted);text-decoration:none}.topbar .brand{color:var(--text);font-weight:800}.topbar a:hover{color:var(--accent)}
+    .hero{margin-bottom:26px}.eyebrow{color:var(--accent);font-size:.76rem;font-weight:800;letter-spacing:.16em;text-transform:uppercase;margin:0 0 7px}h1{font-size:clamp(2rem,5vw,3.2rem);line-height:1.1;letter-spacing:-.04em;margin:0}.subtitle{color:var(--muted);max-width:780px;margin:12px 0 0}
+    .panel{background:rgba(21,29,48,.94);border:1px solid var(--line);border-radius:16px;padding:20px;box-shadow:0 16px 40px rgba(0,0,0,.18)}.panel-heading{display:flex;justify-content:space-between;align-items:flex-start;gap:16px;margin-bottom:14px}.panel-heading h2{font-size:1.15rem;margin:0}.hint{color:var(--muted);font-size:.88rem;margin:5px 0 0}
+    .notice{border:1px solid #66551b;background:rgba(250,204,21,.08);color:#fef3c7;border-radius:10px;padding:11px 14px;margin:0 0 16px;font-size:.9rem}
+    .scroll{overflow:auto;border:1px solid var(--line);border-radius:11px;max-height:calc(100vh - 310px)}table{width:100%;min-width:1080px;border-collapse:separate;border-spacing:0;text-align:center;font-variant-numeric:tabular-nums}th,td{padding:11px 10px;border-bottom:1px solid var(--line)}thead th{position:sticky;top:0;z-index:3;background:#202d47;color:#fff;font-size:.92rem}thead th:first-child{left:0;z-index:5;text-align:left;min-width:230px}tbody th{position:sticky;left:0;z-index:2;background:#172238;text-align:left;font-weight:650;min-width:230px}tbody td{background:rgba(15,23,42,.35);min-width:100px}tbody tr:nth-child(even) td{background:rgba(27,39,64,.55)}tbody tr:last-child th,tbody tr:last-child td{border-bottom:0}.member-name{display:block;font-size:.98rem;font-weight:850}.member-team{display:block;color:var(--muted);font-size:.72rem;font-weight:500;margin-top:2px}.section-row th{background:#263654;color:var(--accent);font-size:.72rem;letter-spacing:.1em;text-transform:uppercase;padding:7px 10px}.section-row td{background:#263654;padding:7px;border-bottom-color:#40516f}.currency{font-weight:700}.score{color:#dbeafe}.derived th,.derived td{font-weight:800;background:#202d47!important}.highlight th,.highlight td{color:var(--accent);font-weight:850;background:#292d35!important}.cell-empty{color:#8090aa;font-weight:400}.footnote{color:var(--muted);font-size:.82rem;margin:13px 2px 0}
+    @media(max-width:700px){.wrap{width:calc(100% - 20px);padding-top:18px}.topbar{margin-bottom:30px}.panel{padding:13px}.panel-heading{display:block}.scroll{max-height:calc(100vh - 280px)}thead th:first-child,tbody th{min-width:175px}th,td{padding:9px 7px}}
+    @media(prefers-reduced-motion:reduce){*{scroll-behavior:auto!important}}
+  </style>
+</head>
+<body>
+  <main class="wrap">
+    <nav class="topbar" aria-label="Main navigation"><a class="brand" href="index.html">🏈 Ickey Fantasy Football</a><a href="index.html">← League home</a></nav>
+    <header class="hero"><p class="eyebrow" id="season-label">Season Standings</p><h1>This Year's Standings</h1><p class="subtitle">A season-at-a-glance ledger for league fees, prize-fund contributions, weekly results, placements, and each member’s net winnings.</p></header>
+    <section class="panel" aria-labelledby="standings-heading">
+      <div class="panel-heading"><div><h2 id="standings-heading">League member ledger</h2><p class="hint">Scroll horizontally on smaller screens to compare every member.</p></div></div>
+      <p class="notice" id="data-notice">Standings values are awaiting season data. Values not entered in the page data are shown as —.</p>
+      <div class="scroll" tabindex="0" role="region" aria-label="Scrollable season standings table">
+        <table id="standings-table"><caption class="sr-only">League fees, prizes, scores, standings, and net winnings by member</caption></table>
+      </div>
+      <p class="footnote">Amounts are shown in US dollars. Update the <code>standingsData</code> object in this page to publish the season’s values.</p>
+    </section>
+  </main>
+  <script>
+    'use strict';
+    // The existing league member list identifies John as the eighth member.
+    const members = ['Brett','Jeff','Darin','Bruce','Leo','Steve','John','Willie'];
+    const sections = [
+      {label:'League finances', rows:[
+        {key:'leagueFees',label:'League Fees',type:'money'},
+        {key:'franchise1',label:'Franchise #1',type:'money'},
+        {key:'franchise2',label:'Franchise #2',type:'money'},
+        {key:'totalFranchise',label:'Total Franchise',type:'money'},
+        {key:'waivers',label:'Waivers',type:'money'},
+        {key:'totalPrizeFund',label:'Total Prize Fund',type:'money'}
+      ]},
+      {label:'Season results', rows:[
+        {key:'weeklyWins',label:'Weekly Wins',type:'count'},
+        {key:'seasonHighestWeeklyScore',label:'Season Highest Weekly Score',type:'score'},
+        {key:'seasonSecondHighestWeeklyScore',label:'Season Second Highest Weekly Score',type:'score'}
+      ]},
+      {label:'Placements and payout', rows:[
+        {key:'fflChamp',label:'FFL Champ',type:'money'},
+        {key:'secondPlace',label:'2nd Place',type:'money'},
+        {key:'thirdPlace',label:'3rd Place',type:'money'},
+        {key:'toiletBowl',label:'Toilet Bowl',type:'money'},
+        {key:'totalWinnings',label:'Total Winnings',type:'money'},
+        {key:'payout',label:'Payout',type:'money'},
+        {key:'netWinnings',label:'Net Winnings',type:'money'}
+      ]}
+    ];
+
+    // Replace null entries with each member's season value. Use numbers, not formatted strings.
+    // Example: Brett: {leagueFees: 100, weeklyWins: 2, seasonHighestWeeklyScore: 154.25}
+    const standingsData = Object.fromEntries(members.map(name => [name, {
+      leagueFees:null, franchise1:null, franchise2:null, totalFranchise:null,
+      waivers:null, totalPrizeFund:null, weeklyWins:null,
+      seasonHighestWeeklyScore:null, seasonSecondHighestWeeklyScore:null,
+      fflChamp:null, secondPlace:null, thirdPlace:null, toiletBowl:null,
+      totalWinnings:null, payout:null, netWinnings:null
+    }]));
+
+    const table = document.getElementById('standings-table');
+    const money = new Intl.NumberFormat('en-US',{style:'currency',currency:'USD',maximumFractionDigits:2});
+    const number = new Intl.NumberFormat('en-US',{maximumFractionDigits:2});
+    const escapeHtml = value => String(value).replace(/[&<>"']/g,char=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[char]));
+    const display = (value,type) => {
+      if (value === null || value === undefined || value === '') return '<span class="cell-empty">—</span>';
+      const parsed = Number(value);
+      if (!Number.isFinite(parsed)) return escapeHtml(value);
+      if (type === 'money') return money.format(parsed);
+      if (type === 'score') return number.format(parsed);
+      return number.format(parsed);
+    };
+    function render() {
+      let html = '<thead><tr><th scope="col">Category</th>';
+      members.forEach((name,index) => { html += `<th scope="col"><span class="member-name">${escapeHtml(name)}</span><span class="member-team">Member ${index+1}</span></th>`; });
+      html += '</tr></thead><tbody>';
+      sections.forEach(section => {
+        html += `<tr class="section-row"><th scope="colgroup">${escapeHtml(section.label)}</th>${members.map(() => '<td aria-hidden="true"></td>').join('')}</tr>`;
+        section.rows.forEach(row => {
+          const emphasis = ['totalFranchise','totalPrizeFund','totalWinnings'].includes(row.key) ? ' derived' : row.key === 'netWinnings' ? ' highlight' : '';
+          html += `<tr class="${emphasis.trim()}"><th scope="row">${escapeHtml(row.label)}</th>`;
+          members.forEach(name => { html += `<td class="${row.type}" data-member="${escapeHtml(name)}" data-field="${row.key}">${display(standingsData[name]?.[row.key],row.type)}</td>`; });
+          html += '</tr>';
+        });
+      });
+      html += '</tbody>';
+      table.innerHTML = html;
+      const hasValues = members.some(name => Object.values(standingsData[name] || {}).some(value => value !== null && value !== undefined && value !== ''));
+      document.getElementById('data-notice').hidden = hasValues;
+    }
+    render();
+  </script>
+</body>
+</html>
