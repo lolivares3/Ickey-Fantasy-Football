@@ -14,7 +14,7 @@
     .hero{margin-bottom:26px}.eyebrow{color:var(--accent);font-size:.76rem;font-weight:800;letter-spacing:.16em;text-transform:uppercase;margin:0 0 7px}h1{font-size:clamp(2rem,5vw,3.2rem);line-height:1.05;margin:0 0 10px}.subtitle{color:var(--muted);margin:0}
     .panel{background:rgba(21,29,48,.94);border:1px solid var(--line);border-radius:16px;padding:20px;box-shadow:0 16px 40px rgba(0,0,0,.18)}.panel-heading{display:flex;justify-content:space-between;align-items:flex-end;gap:16px;margin-bottom:16px}.panel-heading h2{margin:0 0 3px;font-size:1.25rem}.hint{color:var(--muted);font-size:.88rem;margin:0}
     .notice{border:1px solid #66551b;background:rgba(250,204,21,.08);color:#fef3c7;border-radius:10px;padding:11px 14px;margin:0 0 16px;font-size:.9rem}
-    .scroll{overflow:auto;border:1px solid var(--line);border-radius:11px;max-height:calc(100vh - 310px)}table{width:100%;min-width:1080px;border-collapse:separate;border-spacing:0;text-align:center;font-variant-numeric:tabular-nums}th,td{padding:11px 10px;border-bottom:1px solid var(--line)}thead th{position:sticky;top:0;z-index:3;background:#202d47;color:#fff;font-size:.92rem}thead th:first-child{left:0;z-index:5;text-align:left;min-width:230px}tbody th{position:sticky;left:0;z-index:2;background:#172238;text-align:left;font-weight:650;min-width:230px}tbody td{background:rgba(15,23,42,.35);min-width:100px}tbody tr:nth-child(even) td{background:rgba(27,39,64,.55)}tbody tr:last-child th,tbody tr:last-child td{border-bottom:0}.member-name{display:block;font-size:.98rem}.member-team{display:block;color:#b9c4d8;font-size:.72rem;font-weight:500}.section-row th,.section-row td{background:#253450!important;color:var(--accent);font-weight:800;text-transform:uppercase;font-size:.75rem;letter-spacing:.12em;padding-top:9px;padding-bottom:9px}.section-row td{border-bottom:1px solid var(--line)}tr.derived th,tr.derived td{font-weight:800}.highlight th,.highlight td{background:rgba(250,204,21,.11)!important}.cell-empty{color:#7f8ba1}.money{color:#dbe7ff}.count{color:#fff}.score{color:#fff}
+    .scroll{overflow:auto;border:1px solid var(--line);border-radius:11px;max-height:calc(100vh - 310px)}table{width:100%;min-width:1080px;border-collapse:separate;border-spacing:0;text-align:center;font-variant-numeric:tabular-nums}th,td{padding:11px 10px;border-bottom:1px solid var(--line)}thead th{position:sticky;top:0;z-index:3;background:#202d47;color:#fff;font-size:.92rem}thead th:first-child{left:0;z-index:5;text-align:left;min-width:230px}tbody th{position:sticky;left:0;z-index:2;background:#172238;text-align:left;font-weight:650;min-width:230px}tbody td{background:rgba(15,23,42,.35);min-width:100px}tbody tr:nth-child(even) td{background:rgba(27,39,64,.55)}tbody tr:last-child th,tbody tr:last-child td{border-bottom:0}.member-name{display:block;font-size:.98rem;font-weight:850}.member-team{display:block;color:var(--muted);font-size:.72rem;font-weight:500;margin-top:2px}.section-row th{background:#263654;color:var(--accent);font-size:.72rem;letter-spacing:.1em;text-transform:uppercase;padding:7px 10px}.section-row td{background:#263654;padding:7px;border-bottom-color:#40516f}.currency{font-weight:700}.score{color:#dbeafe}.derived th,.derived td{font-weight:800;background:#202d47!important}.highlight th,.highlight td{color:var(--accent);font-weight:850;background:#292d35!important}.cell-empty{color:#8090aa;font-weight:400}
     .footnote{color:var(--muted);font-size:.82rem;margin:13px 2px 0}
     @media(max-width:700px){.wrap{width:calc(100% - 20px);padding-top:18px}.topbar{margin-bottom:30px}.panel{padding:13px}.panel-heading{display:block}.scroll{max-height:calc(100vh - 280px)}thead th:first-child,tbody th{min-width:190px}}
   </style>
@@ -46,6 +46,7 @@
       ]},
       {label:'Season results', rows:[
         {key:'weeklyWins',label:'Weekly Wins',type:'count'},
+        {key:'regularSeasonFinish',label:'Regular Season Finish',type:'text'},
         {key:'seasonHighestWeeklyScore',label:'Season Highest Weekly Score',type:'score'},
         {key:'seasonSecondHighestWeeklyScore',label:'Season Second Highest Weekly Score',type:'score'}
       ]},
@@ -62,7 +63,7 @@
 
     const standingsData = Object.fromEntries(members.map(name => [name, {
       leagueFees:100, franchise1:null, franchise2:null, totalFranchise:null,
-      waivers:null, totalPrizeFund:null, weeklyWins:null,
+      waivers:null, totalPrizeFund:null, weeklyWins:null, regularSeasonFinish:null,
       seasonHighestWeeklyScore:null, seasonSecondHighestWeeklyScore:null,
       fflChamp:null, secondPlace:null, thirdPlace:null, toiletBowl:null,
       totalWinnings:null, payout:null, netWinnings:null
