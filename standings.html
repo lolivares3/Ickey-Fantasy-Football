@@ -46,6 +46,7 @@
       ]},
       {label:'Season results', rows:[
         {key:'weeklyWins',label:'Weekly Wins',type:'count'},
+        {key:'weeklyHighScore',label:'Weekly High Score',type:'count'},
         {key:'regularSeasonFinish',label:'Regular Season Finish',type:'text'},
         {key:'seasonHighestWeeklyScore',label:'Season Highest Weekly Score',type:'score'},
         {key:'seasonSecondHighestWeeklyScore',label:'Season Second Highest Weekly Score',type:'score'}
@@ -63,7 +64,7 @@
 
     const standingsData = Object.fromEntries(members.map(name => [name, {
       leagueFees:100, franchise1:null, franchise2:null, totalFranchise:null,
-      waivers:null, totalPrizeFund:null, weeklyWins:null, regularSeasonFinish:null,
+      waivers:null, totalPrizeFund:null, weeklyWins:null, weeklyHighScore:null, regularSeasonFinish:null,
       seasonHighestWeeklyScore:null, seasonSecondHighestWeeklyScore:null,
       fflChamp:null, secondPlace:null, thirdPlace:null, toiletBowl:null,
       totalWinnings:null, payout:null, netWinnings:null
