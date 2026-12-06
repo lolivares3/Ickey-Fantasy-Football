@@ -108,7 +108,7 @@
     const display = (value,type) => {
       if (value === null || value === undefined || value === '') return '<span class="cell-empty">—</span>';
       const parsed = Number(value);
-      if (!Number.isFinite(parsed)) return escapeHtml(value);
+      if (!Number.isFinite(parsed)) return value.includes('<') ? value : escapeHtml(value);
       if (type === 'money') return money.format(parsed);
       if (type === 'score') return number.format(parsed);
       return number.format(parsed);
