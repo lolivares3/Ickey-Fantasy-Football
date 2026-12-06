@@ -62,8 +62,7 @@
       ]}
     ];
 
-    const standingsData = Object.fromEntries(members.map(name => [name, {
-      leagueFees:100, const franchise1Entries = {
+    const franchise1Entries = {
                         Brett: "Justin Jefferson — $160",
                         Jeff: "Saquon Barkley — $199",
                         Darin: "Amon-Ra St. Brown — $206",
@@ -73,6 +72,8 @@
                         John: "James Cook — $205",
                         Willie: "Ja'Marr Chase — $240"
                       };, 
+    const standingsData = Object.fromEntries(members.map(name => [name, {
+      leagueFees:100,franchise1: franchise1Entries[name] ?? null,
       franchise2:null, totalFranchise:null,
       waivers:null, totalPrizeFund:null, weeklyWins:null, weeklyHighScore:null, regularSeasonFinish:null,
       seasonHighestWeeklyScore:null, seasonSecondHighestWeeklyScore:null,
