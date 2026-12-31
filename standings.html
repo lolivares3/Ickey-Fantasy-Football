@@ -106,10 +106,20 @@
                         John: "$390",
                         Willie: "$610"
                       }; 
+    const waiverAmounts = {
+                      Brett: 290,
+                      Jeff: 160,
+                      Darin: 130,
+                      Bruce: 160,
+                      Leo: 180,
+                      Steve: 150,
+                      John: 130,
+                      Willie: 175
+                    };
     const standingsData = Object.fromEntries(members.map(name => [name, {
       leagueFees:100, franchise1:franchise1Entries[name] ?? null,
       franchise2:franchise2Entries[name] ?? null, totalFranchise:totalFranchise[name] ?? null,
-      waivers:null, totalPrizeFund:null, weeklyWins:null, weeklyHighScore:null, regularSeasonFinish:null,
+      waivers: waiverAmounts[name] ?? null, totalPrizeFund:null, weeklyWins:null, weeklyHighScore:null, regularSeasonFinish:null,
       seasonHighestWeeklyScore:null, seasonSecondHighestWeeklyScore:null,
       fflChamp:null, secondPlace:null, thirdPlace:null, toiletBowl:null,
       totalWinnings:null, payout:null, netWinnings:null
