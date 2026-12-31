@@ -126,10 +126,20 @@
                     John: 620,
                     Willie: 885
                   };
+    const regularSeasonFinish = {
+                    Brett: "3rd",
+                    Jeff: "8th",
+                    Darin: "4th",
+                    Bruce: "1st",
+                    Leo: "2nd",
+                    Steve: "7th",
+                    John: "6th",
+                    Willie: 5th
+                  };
     const standingsData = Object.fromEntries(members.map(name => [name, {
       leagueFees:100, franchise1:franchise1Entries[name] ?? null,
       franchise2:franchise2Entries[name] ?? null, totalFranchise:totalFranchise[name] ?? null,
-      waivers: waiverAmounts[name] ?? null, totalPrizeFund: prizeFundAmounts[name] ?? null, weeklyWins:null, weeklyHighScore:null, regularSeasonFinish:null,
+      waivers: waiverAmounts[name] ?? null, totalPrizeFund: prizeFundAmounts[name] ?? null, weeklyWins:null, weeklyHighScore:null, regularSeasonFinish[name] ?? null,
       seasonHighestWeeklyScore:null, seasonSecondHighestWeeklyScore:null,
       fflChamp:null, secondPlace:null, thirdPlace:null, toiletBowl:null,
       totalWinnings:null, payout:null, netWinnings:null
