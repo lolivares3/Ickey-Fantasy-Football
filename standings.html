@@ -97,14 +97,14 @@
                         Willie: '<span class="bijan-highlight">Bijan Robinson $370</span>'
                       }; 
     const totalFranchise = {
-                        Brett: "$280",
-                        Jeff: "$269",
-                        Darin: "$276",
-                        Bruce: "$565",
-                        Leo: "$298",
-                        Steve: "$508",
-                        John: "$390",
-                        Willie: "$610"
+                        Brett: 280,
+                        Jeff: 269,
+                        Darin: 276,
+                        Bruce: 565,
+                        Leo: 298,
+                        Steve: 508,
+                        John: 390,
+                        Willie: 610
                       }; 
     const waiverAmounts = {
                       Brett: 290,
@@ -116,10 +116,20 @@
                       John: 130,
                       Willie: 175
                     };
+    const prizeFundAmounts = {
+                    Brett: 670,
+                    Jeff: 529,
+                    Darin: 506,
+                    Bruce: 825,
+                    Leo: 578,
+                    Steve: 758,
+                    John: 620,
+                    Willie: 885
+                  };
     const standingsData = Object.fromEntries(members.map(name => [name, {
       leagueFees:100, franchise1:franchise1Entries[name] ?? null,
       franchise2:franchise2Entries[name] ?? null, totalFranchise:totalFranchise[name] ?? null,
-      waivers: waiverAmounts[name] ?? null, totalPrizeFund:null, weeklyWins:null, weeklyHighScore:null, regularSeasonFinish:null,
+      waivers: waiverAmounts[name] ?? null, totalPrizeFund: prizeFundAmounts[name] ?? null, weeklyWins:null, weeklyHighScore:null, regularSeasonFinish:null,
       seasonHighestWeeklyScore:null, seasonSecondHighestWeeklyScore:null,
       fflChamp:null, secondPlace:null, thirdPlace:null, toiletBowl:null,
       totalWinnings:null, payout:null, netWinnings:null
