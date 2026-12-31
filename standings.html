@@ -139,7 +139,7 @@
     const standingsData = Object.fromEntries(members.map(name => [name, {
       leagueFees:100, franchise1:franchise1Entries[name] ?? null,
       franchise2:franchise2Entries[name] ?? null, totalFranchise:totalFranchise[name] ?? null,
-      waivers: waiverAmounts[name] ?? null, totalPrizeFund: prizeFundAmounts[name] ?? null, weeklyWins:null, weeklyHighScore:null, regularSeasonFinish[name] ?? null,
+      waivers: waiverAmounts[name] ?? null, totalPrizeFund: prizeFundAmounts[name] ?? null, weeklyWins:null, weeklyHighScore:null, regularSeasonFinish: regularSeasonFinish[name] ?? null,
       seasonHighestWeeklyScore:null, seasonSecondHighestWeeklyScore:null,
       fflChamp:null, secondPlace:null, thirdPlace:null, toiletBowl:null,
       totalWinnings:null, payout:null, netWinnings:null
