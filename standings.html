@@ -39,6 +39,16 @@
   <script>
     'use strict';
     const members = ['Brett','Jeff','Darin','Bruce','Leo','Steve','John','Willie'];
+    const teamRecords = { 
+      Brett: '20-10',
+      Jeff: '4-26',
+      Darin: '19-11',
+      Bruce: '23-7',
+      Leo: '20-10',
+      Steve: '4-26',
+      John: '14-16',
+      Willie: '16-14'
+     };
     const sections = [
       {label:'League finances', rows:[
         {key:'leagueFees',label:'League Fees',type:'money'},
@@ -119,7 +129,7 @@
     };
     function render() {
       let html = '<thead><tr><th scope="col">Category</th>';
-      members.forEach((name,index) => { html += `<th scope="col"><span class="member-name">${escapeHtml(name)}</span></th>`; });
+      members.forEach((name,index) => { html += `<th scope="col"><span class="member-name">${escapeHtml(name)}</span><span class="member-team">${escapeHtml(teamRecords[name] ?? '')}</span></th>`; });
       html += '</tr></thead><tbody>';
       sections.forEach(section => {
         html += `<tr class="section-row"><th scope="colgroup">${escapeHtml(section.label)}</th>${members.map(() => '<td aria-hidden="true"></td>').join('')}</tr>`;
